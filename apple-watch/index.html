@@ -207,13 +207,13 @@ footer a{color:#d2d2d7}
 
 <div class="gnav"><div class="wrap">
   <a href="#top"><img class="lg" id="lgNav" alt="Audemars Piguet × Apple"></a>
-  <ul><li><a href="#overview">Watch</a></li><li><a href="#closer">Design</a></li><li><a href="#layers">Inside</a></li><li><a href="#craft">Two Valleys</a></li><li><a href="#compare">Compare</a></li><li><a href="#specs">Tech Specs</a></li></ul>
+  <ul><li><a href="#overview">Watch</a></li><li><a href="#closer">Design</a></li><li><a href="#layers">Inside</a></li><li><a href="#craft">Two Valleys</a></li><li><a href="#specs">Tech Specs</a></li></ul>
   <a class="r" href="../">The Octagon Case</a>
 </div></div>
 
 <div class="lnav"><div class="wrap">
   <div class="t">AP × Apple Watch</div>
-  <nav><a class="cur" href="#top">Overview</a><a href="#compare">Compare</a><a href="#specs">Tech Specs</a><a class="pill" href="#appointment">Book</a></nav>
+  <nav><a class="cur" href="#top">Overview</a><a href="#layers">Inside</a><a href="#specs">Tech Specs</a><a class="pill" href="#appointment">Book</a></nav>
 </div></div>
 
 <main id="top">
@@ -249,7 +249,7 @@ footer a{color:#d2d2d7}
       <div class="hint" id="lookHint">Drag to turn</div>
       <div class="opts" id="opts">
         <div class="opt on" role="button" tabindex="0" data-t="2.0"><span class="lab">The octagon</span><span class="txt"><b>The octagon.</b> The Royal Oak bezel, cut from steel and held by eight hexagonal screws, frames a round Always On display. The silhouette of 1972, with a screen inside it.</span></div>
-        <div class="opt" role="button" tabindex="0" data-t="2.9"><span class="lab">The bracelet</span><span class="txt"><b>The bracelet.</b> Integrated into the case the way only a Royal Oak is. Every link brushed on top and polished on its edges. Also available on navy rubber.</span></div>
+        <div class="opt" role="button" tabindex="0" data-t="2.9"><span class="lab">The bracelet</span><span class="txt"><b>The bracelet.</b> Integrated into the case the way only a Royal Oak is. Every link brushed on top and polished on its edges.</span></div>
         <div class="opt" role="button" tabindex="0" data-t="3.45"><span class="lab">The crown</span><span class="txt"><b>The crown.</b> A knurled steel crown turns like a winding crown and scrolls like a Digital Crown. One gesture, two centuries.</span></div>
         <div class="opt" role="button" tabindex="0" data-t="5.15"><span class="lab">The caseback</span><span class="txt"><b>The caseback.</b> Heart sensors glow green under a sapphire dome, signed AP × Apple. Every piece is numbered and engraved for its owner.</span></div>
       </div>
@@ -292,17 +292,6 @@ footer a{color:#d2d2d7}
   </div>
 </section>
 
-<section class="sec" id="compare">
-  <div class="wrap">
-    <h2 class="h2 c rv">Which one is yours?</h2>
-    <div class="cmp">
-      <div class="rv"><canvas data-pose="cmpSteel" aria-label="Stainless steel bracelet version"></canvas><h3>Stainless Steel</h3><p class="tl">The hero. Black Grande Tapisserie face on an integrated steel bracelet.</p><div class="act"><a class="pill" href="#appointment">Book</a><a class="lnk" href="#specs">Tech specs</a></div>
-        <ul><li><b>Case</b>Stainless steel, brushed and polished</li><li><b>Bezel</b>Octagonal, eight hexagonal screws</li><li><b>Strap</b>Integrated steel bracelet</li><li><b>Display</b>Round Always On OLED, Grande Tapisserie face</li><li><b>Availability</b>By appointment at Audemars Piguet</li></ul></div>
-      <div class="rv"><canvas data-pose="cmpRubber" aria-label="Navy rubber strap version"></canvas><h3>Navy Rubber</h3><p class="tl">The everyday one. The same steel case, on navy rubber.</p><div class="act"><a class="pill" href="#appointment">Book</a><a class="lnk" href="#specs">Tech specs</a></div>
-        <ul><li><b>Case</b>Stainless steel, brushed and polished</li><li><b>Bezel</b>Octagonal, eight hexagonal screws</li><li><b>Strap</b>Navy rubber, Tapisserie micro grid</li><li><b>Display</b>Round Always On OLED, Grande Tapisserie face</li><li><b>Availability</b>By appointment at Audemars Piguet</li></ul></div>
-    </div>
-  </div>
-</section>
 
 <section class="sec ways" id="appointment">
   <div class="wrap">
@@ -328,7 +317,7 @@ footer a{color:#d2d2d7}
       <div class="spec"><div class="k">Crown</div><div class="v">Knurled steel crown with polished cap, works as a Digital Crown</div></div>
       <div class="spec"><div class="k">Chip</div><div class="v">Apple silicon SiP</div></div>
       <div class="spec"><div class="k">Caseback</div><div class="v">Health sensors under a sapphire dome, engraved and numbered</div></div>
-      <div class="spec"><div class="k">Straps</div><div class="v">Integrated steel bracelet, or navy rubber with Tapisserie micro grid</div></div>
+      <div class="spec"><div class="k">Bracelet</div><div class="v">Integrated stainless steel bracelet, brushed links with polished edges</div></div>
     </div>
   </div>
 </section>
@@ -618,7 +607,7 @@ hands={};hands.h={rotation:{z:0}};hands.m={rotation:{z:0}};hands.s={rotation:{z:
  layers.length=0;layers.push(Lcr,screws,Lbz,Ldi,Lto,Lsi,Lba,Lca,crownL,brace,dome,Lbk);}
 if(glow){glow.material.opacity=0;}
 const NAMES=['Sapphire crystal','Hexagonal screws','The octagon','The display','Touch layer','Apple silicon','Battery','The case','The crown','The bracelet','The sensors','The caseback'];
-const NOTES=['Scratch resistant sapphire, clear as water.','Eight of them, in white gold, as on every Royal Oak since 1972.','The bezel, cut from steel, brushed on top and polished on its bevels.','A round OLED where the hands, indices and Tapisserie are all pixels.','A sensor sheet finer than a hair reads every touch.','Apple silicon: the whole computer, in one package.','Charges in the case, lasts through the day.','Stainless steel, with the Royal Oak’s integrated lugs.','Knurled steel with a polished cap. It winds and it scrolls.','Integrated steel links, or navy rubber.','Optical heart sensors under a sapphire dome.','Engraved with its number and its owner’s name.'];
+const NOTES=['Scratch resistant sapphire, clear as water.','Eight of them, in white gold, as on every Royal Oak since 1972.','The bezel, cut from steel, brushed on top and polished on its bevels.','A round OLED where the hands, indices and Tapisserie are all pixels.','A sensor sheet finer than a hair reads every touch.','Apple silicon: the whole computer, in one package.','Charges in the case, lasts through the day.','Stainless steel, with the Royal Oak’s integrated lugs.','Knurled steel with a polished cap. It winds and it scrolls.','Integrated steel links, brushed and polished by hand.','Optical heart sensors under a sapphire dome.','Engraved with its number and its owner’s name.'];
 
 /* ---------- poses ---------- */
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
@@ -766,8 +755,8 @@ window.__ready=true;
   mark();}
 
 /* local nav: mark the section in view */
-{const links=[...document.querySelectorAll('.lnav nav a:not(.pill)')];const map={top:links[0],compare:links[1],specs:links[2]};
-  addEventListener('scroll',()=>{const y=scrollY+innerHeight*.4;let k='top';if($('specs').offsetTop<y)k='specs';else if($('compare').offsetTop<y)k='compare';links.forEach(l=>l.classList.toggle('cur',l===map[k]));},{passive:true});}
+{const links=[...document.querySelectorAll('.lnav nav a:not(.pill)')];const map={top:links[0],layers:links[1],specs:links[2]};
+  addEventListener('scroll',()=>{const y=scrollY+innerHeight*.4;let k='top';if($('specs').offsetTop<y)k='specs';else if($('layers').offsetTop<y)k='layers';links.forEach(l=>l.classList.toggle('cur',l===map[k]));},{passive:true});}
 </script>
 </body>
 </html>
