@@ -30,9 +30,9 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 #next.wait{opacity:.45}
 #web{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:0;transition:opacity 1.4s}
 #web.on{opacity:1}
-#web .scr{pointer-events:auto;background:#000;border-radius:18px;overflow:hidden;box-shadow:0 0 0 2px rgba(233,236,242,.18),0 0 90px rgba(22,163,127,.45)}
+#web .scr{pointer-events:auto;background:#000;border-radius:4px;overflow:hidden;box-shadow:0 0 0 2px rgba(233,236,242,.18),0 0 90px rgba(22,163,127,.45)}
 #web .scr iframe{display:block;width:100%;height:100%;border:0;background:#000}
-#web .scr .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#000 center/cover no-repeat;color:#e9ecf2;font-size:22px;letter-spacing:.3em;text-transform:uppercase}
+#web .scr .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#000 center/cover no-repeat;color:#e9ecf2;font-size:34px;letter-spacing:.3em;text-transform:uppercase}
 #web .scr .ph::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45)}
 #web .scr .ph span{position:relative}
 #wnav{display:none;align-items:center;gap:14px}
@@ -820,11 +820,11 @@ $('enter').onclick=()=>{initAudio();setAmb(.25);started=true;$('intro').classLis
 const SITE='../apple-watch/';
 const css=new CSS3DRenderer({element:$('web')});const cssScene=new THREE.Scene(),cssCam=new THREE.PerspectiveCamera();const CS=100;
 const EX={on:false,wall:4,panels:[],live:[],portrait:null};
-function exPanelSpec(){const p=innerWidth<innerHeight;return p?{p,w:3.0,h:4.4,px:420,yc:2.5}:{p,w:4.9,h:3.06,px:1280,yc:2.55};}
+function exPanelSpec(){const p=innerWidth<innerHeight;return {p,w:2*(A-.12)*Math.tan(T/8)-.02,h:H-.04,px:1440,yc:H/2};}
 function exBuild(){EX.panels.forEach(o=>cssScene.remove(o.obj));EX.panels=[];EX.live=[];const S=exPanelSpec();EX.portrait=S.p;EX.S=S;
   const pxh=Math.round(S.px*S.h/S.w),sc=S.w/S.px*CS;
   for(let i=0;i<8;i++){const a=wallDir(i),el=document.createElement('div');el.className='scr';el.style.width=S.px+'px';el.style.height=pxh+'px';
-    const ph=document.createElement('div');ph.className='ph';ph.style.backgroundImage='url('+SITE+'poster-1.jpg)';ph.innerHTML='<span>AP × Apple Watch</span><span style="font-size:13px;opacity:.7">Tap to open</span>';el.appendChild(ph);
+    const ph=document.createElement('div');ph.className='ph';ph.style.backgroundImage='url('+SITE+'poster-1.jpg)';ph.innerHTML='<span>AP × Apple Watch</span><span style="font-size:20px;opacity:.7">Tap to open</span>';el.appendChild(ph);
     el.addEventListener('pointerdown',()=>{if(EX.wall!==i)exGo(i);else exLoad(i);});
     const o=new CSS3DObject(el);o.position.set((A-.12)*Math.sin(a)*CS,S.yc*CS,(A-.12)*Math.cos(a)*CS);o.rotation.y=a+T;o.scale.setScalar(sc);cssScene.add(o);EX.panels.push({obj:o,el,ph,ifr:null});}}
 function exLoad(i){const P=EX.panels[i];if(!P||P.ifr)return;const f=document.createElement('iframe');f.src=SITE+'?wall='+(i+1);f.title='AP × Apple Watch, screen '+(i+1);f.allow='autoplay; fullscreen';f.loading='eager';P.el.appendChild(f);P.ifr=f;f.addEventListener('load',()=>{P.ph.style.display='none';});
@@ -833,7 +833,7 @@ function exLoad(i){const P=EX.panels[i];if(!P||P.ifr)return;const f=document.cre
 function exDist(a,b){return Math.min((a-b+8)%8,(b-a+8)%8);}
 function exUnload(k){const P=EX.panels[k];if(!P.ifr)return;P.ifr.remove();P.ifr=null;P.ph.style.display='';EX.live=EX.live.filter(x=>x!==k);}
 function exCam(){const S=EX.S,a=wallDir(EX.wall),vf=camera.fov*Math.PI/360,hf=Math.atan(Math.tan(vf)*camera.aspect);
-  const D=Math.min(A-.2,Math.max((S.w/2)/Math.tan(hf),(S.h/2)/Math.tan(vf))/.86+.12);
+  const D=Math.min(2*A-2,Math.max((S.w/2)/Math.tan(hf),(S.h/2)/Math.tan(vf))/.86+.12);
   camS.k=1.6;camS.posT.set((A-D)*Math.sin(a),S.yc,(A-D)*Math.cos(a));camS.lookT.set((A-.12)*Math.sin(a),S.yc,(A-.12)*Math.cos(a));
   $('wlab').textContent='Screen '+(EX.wall+1)+' / 8';EX.panels.forEach((P,k)=>P.el.style.visibility=exDist(k,EX.wall)>2?'hidden':'');}
 function exGo(i){EX.wall=(i+8)%8;exCam();exLoad(EX.wall);setTimeout(()=>{if(EX.on){exLoad((EX.wall+1)%8);exLoad((EX.wall+7)%8);}},1600);chime(2,false,.35);}
