@@ -47,14 +47,23 @@ canvas{display:block}
 .lnk:hover{text-decoration:underline}
 .lnk::after{content:" ›"}
 
-/* hero */
-.hero{position:relative;height:calc(100vh - 44px);min-height:640px;max-height:1000px;overflow:hidden;background:radial-gradient(ellipse 60% 55% at 62% 46%,#0d2523 0%,#040908 55%,#000 80%)}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%}
-.hero .copy{position:absolute;left:0;right:0;bottom:118px;z-index:2;pointer-events:none}
+/* hero: the film plays as you scroll */
+.hero{height:420vh;background:#000}
+.hero .pin{position:sticky;top:52px;height:calc(100vh - 52px);overflow:hidden;background:#000}
+.hero video{position:absolute;left:66%;top:0;height:100%;width:auto;max-width:none;transform:translateX(-50%);display:block}
+.beat{position:absolute;z-index:2;pointer-events:none;opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.beat.on{opacity:1;transform:none}
+.beat .k{font-size:17px;color:var(--soft);font-weight:400;margin-bottom:12px}
+.beat h2{font-size:clamp(40px,4.6vw,68px);font-weight:500;line-height:1.04;letter-spacing:-.02em}
+.b1,.b2,.b3{left:max(22px,calc((100vw - var(--w))/2));max-width:min(600px,44vw);top:50%;transform:translateY(calc(-50% + 24px))}
+.b1.on,.b2.on,.b3.on{transform:translateY(-50%)}
 .eyebrow{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:400;letter-spacing:.06em;margin-bottom:14px}
 .eyebrow img{height:22px;width:auto}
-.hero h1{font-size:clamp(48px,7.4vw,96px);font-weight:400;line-height:1.02;letter-spacing:-.022em}
-.hero .sub{margin-top:14px;font-size:21px;color:var(--soft);max-width:520px}
+.hero h1{font-size:clamp(48px,5.8vw,88px);font-weight:500;line-height:1.0;letter-spacing:-.025em}
+.hero .sub{margin-top:18px;font-size:21px;color:var(--soft);max-width:380px}
+.scrollcue{position:absolute;left:66%;bottom:96px;transform:translateX(-50%);z-index:2;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);transition:opacity .5s}
+.scrollcue::after{content:"";display:block;width:1px;height:34px;margin:10px auto 0;background:linear-gradient(#86868b,transparent);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 .buybar{position:absolute;left:0;right:0;bottom:0;z-index:3;height:76px;background:rgba(22,22,23,.78);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
 .buybar .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:17px;font-weight:400}
 .buybar small{color:var(--mute);font-size:14px;font-weight:300;margin-left:8px}
@@ -73,11 +82,11 @@ section{position:relative}
 .hl .top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:44px}
 .rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 max(22px,calc((100vw - var(--w))/2));scroll-padding:0 max(22px,calc((100vw - var(--w))/2))}
 .rail::-webkit-scrollbar{display:none}
-.card{flex:0 0 min(var(--w),calc(100vw - 44px));height:min(72vh,690px);min-height:500px;border-radius:28px;background:var(--card);overflow:hidden;scroll-snap-align:center;position:relative}
+.card{flex:0 0 min(var(--w),calc(100vw - 44px));height:min(72vh,690px);min-height:500px;border-radius:28px;background:#000;border:1px solid #1c1c1e;overflow:hidden;scroll-snap-align:center;position:relative}
 .card h3{position:absolute;left:0;right:0;top:56px;z-index:2;text-align:center;font-size:clamp(24px,2.6vw,32px);font-weight:500;line-height:1.16;letter-spacing:-.005em;padding:0 10%}
 .card h3 span{color:var(--mute)}
-.card canvas{position:absolute;inset:0;width:100%;height:100%}
-.card::after{content:"";position:absolute;left:0;right:0;top:0;height:34%;z-index:1;background:linear-gradient(180deg,var(--card) 35%,rgba(16,17,18,0));pointer-events:none}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom}
+.card::after{content:"";position:absolute;left:0;right:0;top:0;height:34%;z-index:1;background:linear-gradient(180deg,#000 30%,rgba(0,0,0,0));pointer-events:none}
 .dots{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:30px}
 .dots .d{display:flex;gap:12px;background:rgba(66,66,69,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:999px;padding:0 22px;height:56px;align-items:center}
 .dots .d button{width:8px;height:8px;border-radius:99px;border:0;background:#8e8e93;transition:width .4s,background .3s;position:relative;overflow:hidden;padding:0}
@@ -87,7 +96,11 @@ section{position:relative}
 
 /* closer look */
 .look .stage{position:relative;height:min(86vh,820px);min-height:600px;border-radius:28px;overflow:hidden;background:radial-gradient(ellipse 55% 60% at 64% 50%,#14181a 0%,#060707 60%,#000 100%);margin-top:56px}
-.look canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.look .stage{background:#000;border:1px solid #1c1c1e}
+.look video{position:absolute;top:0;height:100%;left:62%;transform:translateX(-50%);width:auto;max-width:none;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.look video:active{cursor:grabbing}
+.look .hint{position:absolute;right:40px;top:32px;z-index:2;font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.look .hint::before{content:"⟷";font-size:16px}
 .look .opts{position:absolute;left:40px;top:50%;transform:translateY(-50%);z-index:2;display:flex;flex-direction:column;gap:12px;align-items:flex-start;max-width:min(380px,calc(100% - 80px))}
 .opt{cursor:pointer;background:rgba(42,42,45,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:0;color:var(--ink);border-radius:28px;padding:0;text-align:left;overflow:hidden;transition:background .3s}
 .opt .lab{display:flex;align-items:center;gap:12px;padding:16px 22px 16px 18px;font-size:17px;font-weight:500}
@@ -177,11 +190,11 @@ footer a{color:#d2d2d7}
 @media (max-width:734px){
   body{font-size:15px}.gnav ul,.gnav .r{display:none}.gnav .wrap{justify-content:center}
   .lnav .t{font-size:17px}.lnav nav a:not(.pill){display:none}
-  .hero{min-height:600px}.hero .copy{bottom:100px}.hero .sub{font-size:17px}.eyebrow{font-size:18px}.eyebrow img{height:17px}
+  .hero video{height:auto;width:100%;left:50%;top:50%;transform:translate(-50%,-50%)}.b1,.b2,.b3{left:22px;right:22px;max-width:none;top:auto;bottom:96px;text-align:left;transform:translateY(24px)}.b1.on,.b2.on,.b3.on{transform:none}.beat::before{content:"";position:absolute;left:-22px;right:-22px;top:-60px;bottom:-30px;z-index:-1;background:linear-gradient(transparent,rgba(0,0,0,.85) 45%)}.hero .sub{font-size:17px}.eyebrow{font-size:18px}.eyebrow img{height:17px}.scrollcue{display:none}
   .buybar{height:68px}.buybar .wrap{font-size:14px}.buybar small{display:none}
   .sec{padding:80px 0}.hl{padding:80px 0 50px}
   .card{height:560px;min-height:0}.card h3{top:36px}
-  .look .opts{left:16px;top:auto;bottom:16px;transform:none}.look .tag{display:none}
+  .look .opts{left:16px;top:auto;bottom:16px;transform:none}.look .tag{display:none}.look video{left:50%}.look .hint{right:16px;top:16px}
   .lay ol{font-size:13px;line-height:1.8;top:auto;bottom:4vh;transform:none}.lay .cap{display:none}
   .two,.cmp{grid-template-columns:1fr}.cmp canvas{height:340px}.tile{padding:40px 30px;min-height:360px}.tile h3{font-size:30px}
   .wgrid,.specs{grid-template-columns:1fr}.nums{gap:30px}
@@ -205,24 +218,25 @@ footer a{color:#d2d2d7}
 
 <main id="top">
 <section class="hero" id="overview">
-  <canvas id="vHero" aria-label="The Audemars Piguet × Apple Watch, in stainless steel"></canvas>
-  <div class="copy"><div class="wrap">
-    <div class="eyebrow"><img id="lgHero" alt="">Watch</div>
-    <h1>The octagon, <em>awake.</em></h1>
-    <p class="sub">Royal Oak heritage. Apple intelligence. One watch.</p>
-  </div></div>
-  <div class="buybar"><div class="wrap"><span>30 pieces at launch<small>By appointment only, at Audemars Piguet</small></span><a class="pill" href="#appointment">Book an appointment</a></div></div>
+  <div class="pin" id="heroPin">
+    <video id="heroVid" src="hero.mp4" muted playsinline preload="auto" poster="poster-1.jpg" aria-label="A finger taps the dark screen, the watch wakes, then turns over to show its caseback"></video>
+    <div class="beat b1" data-from="0" data-to=".16"><p class="k">Audemars Piguet × Apple Watch</p><h2>One tap.<br><em>It wakes.</em></h2></div>
+    <div class="beat b2" data-from=".2" data-to=".55"><div class="eyebrow"><img id="lgHero" alt="">Watch</div><h1>The octagon,<br><em>awake.</em></h1><p class="sub">Royal Oak heritage. Apple intelligence. One watch.</p></div>
+    <div class="beat b3" data-from=".66" data-to="1.01"><h2>Turn it over.<br><em>Your heart, read in light.</em></h2><p class="sub">Optical sensors under a sapphire dome, signed AP × Apple.</p></div>
+    <div class="scrollcue" id="cue">Scroll</div>
+    <div class="buybar"><div class="wrap"><span>30 pieces at launch<small>By appointment only, at Audemars Piguet</small></span><a class="pill" href="#appointment">Book an appointment</a></div></div>
+  </div>
 </section>
 
 <section class="hl" id="highlights">
   <div class="wrap top"><h2 class="h2 rv">Get the highlights.</h2></div>
   <div class="rail" id="rail">
-    <div class="card"><h3>The Royal Oak octagon, <span>set inside a round Apple Watch screen.</span></h3><canvas data-pose="front"></canvas></div>
-    <div class="card"><h3>Eight hexagonal screws. <span>Aligned exactly as Gérald Genta drew them in 1972.</span></h3><canvas data-pose="screw"></canvas></div>
-    <div class="card"><h3>The Grande Tapisserie, <span>drawn in light, pixel by pixel.</span></h3><canvas data-pose="dial"></canvas></div>
-    <div class="card"><h3>Integrated steel bracelet. <span>Every link brushed, every edge polished.</span></h3><canvas data-pose="bracelet"></canvas></div>
-    <div class="card"><h3>Navy rubber, <span>moulded with a Tapisserie micro grid.</span></h3><canvas data-pose="rubber"></canvas></div>
-    <div class="card"><h3>Numbered and engraved. <span>Each caseback carries its owner's name.</span></h3><canvas data-pose="back"></canvas></div>
+    <div class="card"><h3>Touch to wake. <span>A dark sapphire screen comes alive under your finger.</span></h3><img src="hl-1.jpg" alt="A finger touching the dark screen of the watch" loading="lazy"></div>
+    <div class="card"><h3>The Royal Oak octagon, <span>set around a round Apple Watch screen.</span></h3><img src="hl-2.jpg" alt="The watch from the front, stainless steel bracelet" loading="lazy"></div>
+    <div class="card"><h3>Eight hexagonal screws. <span>Aligned exactly as Gérald Genta drew them in 1972.</span></h3><img src="hl-3.jpg" alt="The octagonal bezel and its hexagonal screws" loading="lazy"></div>
+    <div class="card"><h3>The Grande Tapisserie, <span>drawn in light, pixel by pixel.</span></h3><img src="hl-4.jpg" alt="Close up of the Tapisserie dial, hands and date" loading="lazy"></div>
+    <div class="card"><h3>Integrated steel bracelet. <span>Every link brushed, every edge polished.</span></h3><img src="hl-5.jpg" alt="The watch at an angle, showing the integrated bracelet" loading="lazy"></div>
+    <div class="card"><h3>Health sensors, <span>glowing green under a sapphire dome.</span></h3><img src="hl-6.jpg" alt="The caseback with its green heart sensors and AP × Apple signature" loading="lazy"></div>
   </div>
   <div class="dots"><div class="d" id="dots"></div><button class="pp" id="pp" aria-label="Pause">❚❚</button></div>
 </section>
@@ -231,12 +245,13 @@ footer a{color:#d2d2d7}
   <div class="wrap">
     <h2 class="h2 rv">Take a closer look.</h2>
     <div class="stage rv">
-      <canvas id="vLook" aria-label="Interactive view of the watch. Drag to turn it."></canvas>
+      <video id="lookVid" src="hero.mp4" muted playsinline preload="auto" poster="poster-2.jpg" aria-label="The watch. Drag to turn it."></video>
+      <div class="hint" id="lookHint">Drag to turn</div>
       <div class="opts" id="opts">
-        <div class="opt on" role="button" tabindex="0" data-k="finish"><span class="lab">Finishes</span><span class="txt"><b>Finishes.</b> Two ways to wear it. Brushed and polished stainless steel on the integrated bracelet, or a navy rubber strap moulded with the Tapisserie grid.<span class="sw"><button class="s1 sel" data-strap="steel" aria-label="Stainless steel bracelet"></button><button class="s2" data-strap="rubber" aria-label="Navy rubber strap"></button></span></span></div>
-        <div class="opt" role="button" tabindex="0" data-k="octagon"><span class="lab">The octagon</span><span class="txt"><b>The octagon.</b> The Royal Oak bezel, cut from steel and held by eight hexagonal screws, frames a round Always On display. The silhouette of 1972, with a screen inside it.</span></div>
-        <div class="opt" role="button" tabindex="0" data-k="crown"><span class="lab">The crown</span><span class="txt"><b>The crown.</b> A knurled steel crown with a polished cap turns like a winding crown and scrolls like a Digital Crown. One gesture, two centuries.</span></div>
-        <div class="opt" role="button" tabindex="0" data-k="back"><span class="lab">The caseback</span><span class="txt"><b>The caseback.</b> Health sensors sit under a sapphire dome, ringed by the words Le Brassus and Cupertino. Every piece is numbered and engraved for its owner.</span></div>
+        <div class="opt on" role="button" tabindex="0" data-t="2.0"><span class="lab">The octagon</span><span class="txt"><b>The octagon.</b> The Royal Oak bezel, cut from steel and held by eight hexagonal screws, frames a round Always On display. The silhouette of 1972, with a screen inside it.</span></div>
+        <div class="opt" role="button" tabindex="0" data-t="2.9"><span class="lab">The bracelet</span><span class="txt"><b>The bracelet.</b> Integrated into the case the way only a Royal Oak is. Every link brushed on top and polished on its edges. Also available on navy rubber.</span></div>
+        <div class="opt" role="button" tabindex="0" data-t="3.45"><span class="lab">The crown</span><span class="txt"><b>The crown.</b> A knurled steel crown turns like a winding crown and scrolls like a Digital Crown. One gesture, two centuries.</span></div>
+        <div class="opt" role="button" tabindex="0" data-t="5.15"><span class="lab">The caseback</span><span class="txt"><b>The caseback.</b> Heart sensors glow green under a sapphire dome, signed AP × Apple. Every piece is numbered and engraved for its owner.</span></div>
       </div>
       <div class="tag" id="lookTag">Stainless steel · Integrated bracelet</div>
     </div>
@@ -665,24 +680,11 @@ function paintStills(){stills.forEach(paintStill);}
 /* ---------- live views ---------- */
 const vis=new Map();
 const vio=new IntersectionObserver(es=>es.forEach(e=>vis.set(e.target,e.isIntersecting)),{rootMargin:'120px'});
-['vHero','vLook','vLay'].forEach(id=>vio.observe($(id)));
+['vLay'].forEach(id=>vio.observe($(id)));
 
 /* hero: drifts, follows the pointer a little */
 const ptr={x:0,y:0,sx:0,sy:0};
 addEventListener('pointermove',e=>{ptr.x=e.clientX/innerWidth-.5;ptr.y=e.clientY/innerHeight-.5;},{passive:true});
-
-/* closer look: pick a part, drag to turn */
-const lookS={key:'finish',strap:'steel',drag:0,dragY:0,vx:0,init:false};
-const opts=[...document.querySelectorAll('.opt')];
-const TAGS={steel:'Stainless steel · Integrated bracelet',rubber:'Stainless steel · Navy rubber strap'};
-opts.forEach(o=>o.addEventListener('click',e=>{
-  const sw=e.target.closest('[data-strap]');
-  if(sw){lookS.strap=sw.dataset.strap;o.querySelectorAll('[data-strap]').forEach(b=>b.classList.toggle('sel',b===sw));$('lookTag').textContent=TAGS[lookS.strap];e.stopPropagation();return;}
-  opts.forEach(k=>k.classList.toggle('on',k===o));lookS.key=o.dataset.k;lookS.drag=0;lookS.dragY=0;}));
-{const cv=$('vLook');let down=null;
-  cv.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,d:lookS.drag,dy:lookS.dragY};cv.setPointerCapture(e.pointerId);});
-  cv.addEventListener('pointermove',e=>{if(!down)return;lookS.drag=down.d+(e.clientX-down.x)/220;lookS.dragY=Math.max(-.6,Math.min(.6,down.dy+(e.clientY-down.y)/300));});
-  const up=()=>{down=null;};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);}
 
 /* layers: scroll drives the twelve layers apart */
 const list=$('layList');list.innerHTML=NAMES.map(n=>`<li>${n}</li>`).join('');
@@ -697,21 +699,6 @@ const lookCur={rx:-.25,ry:-.55,rz:.1,d:18,f:V(0,-.6,-.8)},layCur={};
 function frame(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;const t=(now-t0)/1000;
   setTime(false);
-  if(vis.get($('vHero'))){
-    ptr.sx=lerp(ptr.sx,ptr.x,.05);ptr.sy=lerp(ptr.sy,ptr.y,.05);
-    const P=POSES.hero;setPose(P);setStrap('steel');applyLayers(null);
-    const sway=RM?0:Math.sin(t*.32)*.22;
-    paint($('vHero'),a=>applyCam(a,a>1?.2:0,a>1?-.04:-.2,{ry:sway+ptr.sx*.35,rx:ptr.sy*.18}));
-  }
-  if(vis.get($('vLook'))){
-    const P=POSES[lookS.key==='back'?'lback':lookS.key];
-    Object.assign(cur,{rx:lookCur.rx,ry:lookCur.ry,rz:lookCur.rz,d:lookCur.d});cur.f.copy(lookCur.f);
-    lerpPose({rx:P.rx+lookS.dragY,ry:P.ry+lookS.drag,rz:P.rz,d:P.d,f:P.f},1-Math.exp(-dt*4));
-    Object.assign(lookCur,{rx:cur.rx,ry:cur.ry,rz:cur.rz,d:cur.d});lookCur.f.copy(cur.f);
-    setStrap(lookS.strap);applyLayers(null);
-    const wide=innerWidth>734;
-    paint($('vLook'),a=>applyCam(a,wide?.14:0,wide?0:-.1));
-  }
   if(vis.get($('vLay'))){
     const p=layProgress();
     /* 0–.1 title, .1–.88 one layer at a time, .88–1 hold */
@@ -737,6 +724,33 @@ let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(paintStills
 requestAnimationFrame(frame);
 window.__ready=true;
 }
+
+/* ---------- the film, scrubbed by scroll ---------- */
+{const v=$('heroVid'),sec=$('overview'),beats=[...document.querySelectorAll('.beat')],cue=$('cue');let want=0,dur=5.2,ready=false;
+  v.addEventListener('loadedmetadata',()=>{dur=v.duration||5.2;ready=true;});
+  /* iOS needs a play() before it will seek a video it has not started */
+  const unlock=()=>{v.play().then(()=>v.pause()).catch(()=>{});removeEventListener('touchstart',unlock);};addEventListener('touchstart',unlock,{passive:true});
+  function prog(){const r=sec.getBoundingClientRect(),tot=r.height-innerHeight;return clamp(-r.top/Math.max(1,tot));}
+  let shown=-1;
+  (function tick(){const p=prog();
+    want=Math.min(dur-.04,clamp(p/.92)*dur);
+    if(ready&&!v.seeking&&Math.abs(v.currentTime-want)>.015)v.currentTime=want;
+    beats.forEach(b=>b.classList.toggle('on',p>=+b.dataset.from&&p<+b.dataset.to));
+    cue.style.opacity=p<.02?1:0;
+    requestAnimationFrame(tick);})();}
+
+/* ---------- closer look: drag to turn, or pick a part ---------- */
+{const v=$('lookVid'),opts=[...document.querySelectorAll('.opt')];let target=2.0,dur=5.2,ready=false,down=null;
+  v.addEventListener('loadedmetadata',()=>{dur=v.duration||5.2;ready=true;v.currentTime=target;});
+  const pick=o=>{opts.forEach(k=>k.classList.toggle('on',k===o));target=+o.dataset.t;};
+  opts.forEach(o=>{o.addEventListener('click',()=>pick(o));o.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(o);}});});
+  const lo=.55;
+  v.addEventListener('pointerdown',e=>{down={x:e.clientX,t:target};v.setPointerCapture(e.pointerId);$('lookHint').style.opacity=0;});
+  v.addEventListener('pointermove',e=>{if(!down)return;target=Math.max(lo,Math.min(dur-.04,down.t+(e.clientX-down.x)/160));
+    let best=null,bd=1e9;opts.forEach(o=>{const d=Math.abs(+o.dataset.t-target);if(d<bd){bd=d;best=o;}});opts.forEach(k=>k.classList.toggle('on',k===best&&bd<.25));});
+  const up=()=>{down=null;};v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up);
+  let cur=2.0;
+  (function tick(){if(ready){cur+= (target-cur)*.14;if(Math.abs(target-cur)<.004)cur=target;if(!v.seeking&&Math.abs(v.currentTime-cur)>.012)v.currentTime=cur;}requestAnimationFrame(tick);})();}
 
 /* ---------- highlights carousel ---------- */
 {const rail=$('rail'),cards=[...rail.children],dots=$('dots'),pp=$('pp');let i=0,playing=!RM,p=0,last=performance.now();
