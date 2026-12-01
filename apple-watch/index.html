@@ -771,6 +771,8 @@ window.__ready=true;
 .bk label{display:block;font-size:12px;color:var(--mute);margin:0 0 6px 4px;letter-spacing:.02em}
 .bk .f{margin-bottom:16px}
 .bk .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bk .addr{font-size:13px;color:var(--mute);margin:8px 0 0 4px}
+.bk .ok .sum div{align-items:flex-start;text-align:right}
 .bk input,.bk select{width:100%;font:inherit;font-size:17px;font-weight:300;color:#f5f5f7;background:#1d1d1f;border:1px solid #424245;border-radius:12px;padding:14px 16px;outline:none;-webkit-appearance:none;appearance:none;color-scheme:dark}
 .bk input:focus,.bk select:focus{border-color:var(--apl);box-shadow:0 0 0 3px rgba(111,181,171,.25)}
 .bk select{background-image:linear-gradient(45deg,transparent 50%,#86868b 50%),linear-gradient(135deg,#86868b 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
@@ -800,10 +802,8 @@ window.__ready=true;
       <p class="lead2">Meet the watch in person, with an Audemars Piguet advisor.</p>
       <div class="f"><label for="bkN">Full name</label><input id="bkN" autocomplete="name" required></div>
       <div class="f"><label for="bkE">Email</label><input id="bkE" type="email" autocomplete="email" required></div>
-      <div class="row2">
-        <div class="f"><label for="bkC">Where</label><select id="bkC"><option>AP House New York</option><option>Miami</option><option>Beverly Hills</option><option>Atlanta</option><option>Another city</option></select></div>
-        <div class="f"><label for="bkD">Preferred date</label><input id="bkD" type="date" required></div>
-      </div>
+      <div class="f"><label for="bkC">AP House or boutique</label><select id="bkC"><optgroup label="AP Houses"><option data-a="52 Gansevoort Street, New York, NY 10014">AP House New York</option><option data-a="8560 Sunset Boulevard, Los Angeles, CA 90069">AP House Los Angeles</option><option data-a="1759 Purdy Avenue, Suite 501, Miami Beach, FL 33139">AP House Miami</option><option data-a="3009 Peachtree Road, Atlanta, GA 30305">AP House Atlanta</option></optgroup><optgroup label="Boutiques"><option data-a="535 E Hyman Avenue, Unit 106, Aspen, CO 81611">Audemars Piguet Aspen</option><option data-a="9700 Collins Avenue, Suite 159, Bal Harbour, FL 33154">Audemars Piguet Bal Harbour</option><option data-a="254 North Rodeo Drive, Beverly Hills, CA 90210">Audemars Piguet Beverly Hills</option><option data-a="296 Boylston Street, Boston, MA 02116">Audemars Piguet Boston</option><option data-a="53 Highland Park Village, Dallas, TX 75205">Audemars Piguet Dallas</option><option data-a="3720 Las Vegas Boulevard, Suite 105, Las Vegas, NV 89158">Audemars Piguet Las Vegas</option><option data-a="3333 Bristol Street, Costa Mesa, CA 92626">Audemars Piguet South Coast Plaza</option></optgroup><optgroup label="Showroom"><option data-a="New York, NY 10022 · by appointment only">Audemars Piguet Showroom New York</option></optgroup></select><div class="addr" id="bkA">52 Gansevoort Street, New York, NY 10014</div></div>
+      <div class="f"><label for="bkD">Preferred date</label><input id="bkD" type="date" required></div>
       <div class="f"><label>Time of day</label><div class="chips" id="bkTm"><button type="button" class="sel">Morning</button><button type="button">Afternoon</button><button type="button">Evening</button></div></div>
       <button class="go" type="submit">Request appointment</button>
       <div class="err" id="bkErr" aria-live="polite"></div>
@@ -823,6 +823,7 @@ window.__ready=true;
   var t=new Date();t.setDate(t.getDate()+1);d.min=t.toISOString().slice(0,10);
   function open(e){if(e)e.preventDefault();var lg=document.getElementById('lgNav');if(lg&&lg.src)document.getElementById('bkLogo').src=lg.src;last=document.activeElement;bk.classList.remove('done');document.getElementById('bkErr').textContent='';bk.classList.add('on');document.documentElement.style.overflow='hidden';setTimeout(function(){document.getElementById('bkN').focus();},350);}
   function close(){bk.classList.remove('on');document.documentElement.style.overflow='';if(last&&last.focus)last.focus();}
+  var cs=document.getElementById('bkC');cs.addEventListener('change',function(){document.getElementById('bkA').textContent=cs.options[cs.selectedIndex].dataset.a;});
   document.querySelectorAll('[data-book]').forEach(function(a){a.addEventListener('click',open);});
   bk.addEventListener('click',function(e){if(e.target===bk||e.target.closest('[data-close]'))close();});
   addEventListener('keydown',function(e){if(e.key==='Escape'&&bk.classList.contains('on'))close();});
@@ -834,7 +835,7 @@ window.__ready=true;
     if(!d.value){err.textContent='Please choose a date.';return;}
     var dt=new Date(d.value+'T12:00');
     document.getElementById('bkName').textContent=n.split(' ')[0]+'.';
-    var rows=[['Where',document.getElementById('bkC').value],['Date',dt.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})],['Time',tm]];
+    var sel=document.getElementById('bkC'),op=sel.options[sel.selectedIndex];var rows=[['Where','<span style="display:block">'+sel.value+'<br><small style="color:#86868b">'+op.dataset.a+'</small></span>'],['Date',dt.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})],['Time',tm]];
     document.getElementById('bkSum').innerHTML=rows.map(function(r){return '<div><span>'+r[0]+'</span>'+r[1]+'</div>';}).join('');
     bk.classList.add('done');});
   if(location.hash==='#book')open();
