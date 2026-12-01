@@ -145,7 +145,13 @@ section{position:relative}
 .tile h3{font-size:40px;font-weight:500;line-height:1.08;letter-spacing:-.01em;margin:14px 0 18px}
 .tile p{color:var(--soft);font-size:19px;line-height:1.42}
 .tile p b{color:var(--ink);font-weight:500}
-.tile .big{position:absolute;right:-30px;bottom:-60px;font-family:var(--serif);font-style:italic;font-weight:200;font-size:240px;line-height:1;color:rgba(255,255,255,.04);pointer-events:none}
+.tile{min-height:640px;justify-content:flex-end;background:#000}
+.tile .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.tile:hover .ph{transform:scale(1.03)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.55) 58%,rgba(0,0,0,.92) 100%);pointer-events:none}
+.tile>div{position:relative;z-index:1}
+.tile .geo{color:#d2d2d7}.tile p{color:#d2d2d7}
+.tile .big{display:none;position:absolute;right:-30px;bottom:-60px;font-family:var(--serif);font-style:italic;font-weight:200;font-size:240px;line-height:1;color:rgba(255,255,255,.04);pointer-events:none}
 
 /* compare */
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:70px;text-align:center}
@@ -286,8 +292,8 @@ footer a{color:#d2d2d7}
     <p class="kicker rv">Made in two valleys</p>
     <h2 class="h2 rv">Le Brassus. Cupertino. <em>One watch.</em></h2>
     <div class="two">
-      <div class="tile rv"><div><div class="geo">Vallée de Joux, Switzerland</div><h3>Finished by hand.</h3><p>Audemars Piguet has made watches in Le Brassus since <b>1875</b>. Its watchmakers brush, polish and assemble every case and bracelet, and engrave each caseback by hand.</p></div><span class="big">1875</span></div>
-      <div class="tile rv"><div><div class="geo">Santa Clara Valley, California</div><h3>Engineered to think.</h3><p>Apple designs the display, the silicon, the sensors and the software. Everything you expect from <b>Apple Watch</b>, set inside the octagon.</p></div><span class="big">2027</span></div>
+      <div class="tile rv"><img class="ph" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Vall%C3%A9e_de_Joux_et_Dent_de_Vaulion_-_img_39361.jpg/1920px-Vall%C3%A9e_de_Joux_et_Dent_de_Vaulion_-_img_39361.jpg" alt="The Vallée de Joux by day, with the Lac de Joux and the Dent de Vaulion" loading="lazy"><div><div class="geo">Vallée de Joux, Switzerland</div><h3>Finished by hand.</h3><p>Audemars Piguet has made watches in Le Brassus since <b>1875</b>. Its watchmakers brush, polish and assemble every case and bracelet, and engrave each caseback by hand.</p></div><span class="big">1875</span></div>
+      <div class="tile rv"><img class="ph" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Silicon_Valley_%28140428431%29.jpeg/1920px-Silicon_Valley_%28140428431%29.jpeg" alt="The Santa Clara Valley by day, seen from the hills" loading="lazy"><div><div class="geo">Santa Clara Valley, California</div><h3>Engineered to think.</h3><p>Apple designs the display, the silicon, the sensors and the software. Everything you expect from <b>Apple Watch</b>, set inside the octagon.</p></div><span class="big">2027</span></div>
     </div>
   </div>
 </section>
@@ -333,6 +339,7 @@ footer a{color:#d2d2d7}
 
 <footer><div class="wrap">
   <p>A student concept by Om Chheda, Fashion Business, Istituto Marangoni, 2026/27. Audemars Piguet × Apple Watch is not a real product. This page is not affiliated with, endorsed by or produced by Audemars Piguet or Apple. Audemars Piguet, Royal Oak, Apple and Apple Watch are trademarks of their respective owners. The watch shown is a 3D concept rendering.</p>
+  <p>Valley photographs via Wikimedia Commons: “Vallée de Joux et Dent de Vaulion” by Pmau, CC BY-SA 4.0. “Silicon Valley” by J Doll, CC BY 3.0.</p>
   <div class="row"><span>The Octagon Case</span><span><a href="../">Home</a> · <a href="../popup/">The Octagon Room</a></span></div>
 </div></footer>
 
