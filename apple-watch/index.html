@@ -213,13 +213,13 @@ footer a{color:#d2d2d7}
 
 <div class="gnav"><div class="wrap">
   <a href="#top"><img class="lg" id="lgNav" alt="Audemars Piguet × Apple"></a>
-  <ul><li><a href="#overview">Watch</a></li><li><a href="#closer">Design</a></li><li><a href="#layers">Inside</a></li><li><a href="#craft">Two Valleys</a></li><li><a href="#specs">Tech Specs</a></li></ul>
+  <ul><li><a href="#overview">Watch</a></li><li><a href="#closer">Design</a></li><li><a href="#layers">Inside</a></li><li><a href="#craft">Two Valleys</a></li></ul>
   <a class="r" href="../">The Octagon Case</a>
 </div></div>
 
 <div class="lnav"><div class="wrap">
   <div class="t">AP × Apple Watch</div>
-  <nav><a class="cur" href="#top">Overview</a><a href="#layers">Inside</a><a href="#specs">Tech Specs</a><a class="pill" href="#book" data-book>Book</a></nav>
+  <nav><a class="cur" href="#top">Overview</a><a href="#layers">Inside</a><a class="pill" href="#book" data-book>Book</a></nav>
 </div></div>
 
 <main id="top">
@@ -301,29 +301,11 @@ footer a{color:#d2d2d7}
 
 <section class="sec ways" id="appointment">
   <div class="wrap">
-    <h2 class="h2 rv">Why buy at <em>Audemars Piguet.</em></h2>
     <div class="wgrid">
       <div class="way rv"><svg viewBox="0 0 40 40" fill="none" stroke="#c9d0da" stroke-width="1.4"><rect x="6" y="9" width="28" height="25" rx="3"/><path d="M6 16h28M13 5v7M27 5v7"/><path d="M15 25l4 4 7-8" stroke="#6fb5ab"/></svg><p class="k">Appointment</p><h4>Meet it in person.</h4><p>Book a private appointment at an AP House or boutique. The first thirty pieces are offered there first.</p></div>
       <div class="way rv"><svg viewBox="0 0 40 40" fill="none" stroke="#c9d0da" stroke-width="1.4"><path d="M20 4l11.3 4.7L36 20l-4.7 11.3L20 36 8.7 31.3 4 20 8.7 8.7z"/><path d="M14 20h12" stroke="#6fb5ab"/></svg><p class="k">Engraving</p><h4>Engraved for you.</h4><p>Your number and your name, engraved on the caseback by hand in Le Brassus.</p></div>
       <div class="way rv"><svg viewBox="0 0 40 40" fill="none" stroke="#c9d0da" stroke-width="1.4"><rect x="12" y="4" width="16" height="32" rx="4"/><path d="M18 31h4"/><circle cx="20" cy="17" r="5" stroke="#6fb5ab"/></svg><p class="k">Setup</p><h4>Set up with a Specialist.</h4><p>Pair it with your iPhone in a one to one session, at the boutique or by video.</p></div>
       <div class="way rv"><svg viewBox="0 0 40 40" fill="none" stroke="#c9d0da" stroke-width="1.4"><circle cx="20" cy="20" r="14"/><path d="M20 11v9l6 4" stroke="#6fb5ab"/></svg><p class="k">Service</p><h4>Cared for for life.</h4><p>The case and bracelet are serviced by Audemars Piguet watchmakers, for as long as you own it.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="specs">
-  <div class="wrap">
-    <h2 class="h2 rv">Tech Specs</h2>
-    <div class="specs">
-      <div class="spec"><div class="k">Case</div><div class="v">Stainless steel, brushed and polished, integrated lugs</div></div>
-      <div class="spec"><div class="k">Bezel</div><div class="v">Octagonal Royal Oak bezel with eight hexagonal screws</div></div>
-      <div class="spec"><div class="k">Crystal</div><div class="v">Sapphire crystal</div></div>
-      <div class="spec"><div class="k">Display</div><div class="v">Round Always On OLED inside the octagon</div></div>
-      <div class="spec"><div class="k">Watch face</div><div class="v">Grande Tapisserie, black, with applied style indices and date</div></div>
-      <div class="spec"><div class="k">Crown</div><div class="v">Knurled steel crown with polished cap, works as a Digital Crown</div></div>
-      <div class="spec"><div class="k">Chip</div><div class="v">Apple silicon SiP</div></div>
-      <div class="spec"><div class="k">Caseback</div><div class="v">Health sensors under a sapphire dome, engraved and numbered</div></div>
-      <div class="spec"><div class="k">Bracelet</div><div class="v">Integrated stainless steel bracelet, brushed links with polished edges</div></div>
     </div>
   </div>
 </section>
@@ -762,8 +744,8 @@ window.__ready=true;
   mark();}
 
 /* local nav: mark the section in view */
-{const links=[...document.querySelectorAll('.lnav nav a:not(.pill)')];const map={top:links[0],layers:links[1],specs:links[2]};
-  addEventListener('scroll',()=>{const y=scrollY+innerHeight*.4;let k='top';if($('specs').offsetTop<y)k='specs';else if($('layers').offsetTop<y)k='layers';links.forEach(l=>l.classList.toggle('cur',l===map[k]));},{passive:true});}
+{const links=[...document.querySelectorAll('.lnav nav a:not(.pill)')];const map={top:links[0],layers:links[1]};
+  addEventListener('scroll',()=>{const y=scrollY+innerHeight*.4;let k='top';if($('layers').offsetTop<y)k='layers';links.forEach(l=>l.classList.toggle('cur',l===map[k]));},{passive:true});}
 </script>
 <style>
 .bk{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .35s}
