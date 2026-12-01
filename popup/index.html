@@ -21,7 +21,8 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 #ui{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:0 28px calc(26px + env(safe-area-inset-bottom));pointer-events:none;opacity:0;transition:opacity 1.2s}
 #ui.on{opacity:1}
 #ui>*{pointer-events:auto}
-#pips{display:flex;gap:7px;align-items:center}
+#pips{display:flex;gap:7px;align-items:center;padding:12px 0}
+.pip{cursor:pointer}
 .pip{width:7px;height:7px;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);background:rgba(255,255,255,.2);transition:background .5s,transform .5s}
 .pip.on{background:#d3d7dd}
 .pip.now{transform:scale(1.5)}
@@ -813,6 +814,14 @@ renderer.domElement.addEventListener('pointerdown',startHold);$('next').addEvent
 addEventListener('pointermove',e=>{if(!drag)return;St.dragP=clamp((drag.y-e.clientY)/(innerHeight*.28));if(St.dragP>=1)pullDone();});
 addEventListener('pointerup',()=>{holding=false;if(drag){if(St.dragP>.55)pullDone();else{drag=null;St.dragP=0;}}});
 addEventListener('pointercancel',()=>{holding=false;drag=null;St.dragP=0;});
+/* free movement: scroll, swipe or tap a pip to move through the visit */
+let navT=0;
+function stepBy(d){if(!started)return;const now=performance.now();if(now-navT<700)return;navT=now;initAudio();if(d>0){if(si===N-1)return;if(STEPS[si].touch&&!touched)touched=true;if(!done())simulate(STEPS[si].dur-stT+.01);next(true);}else if(si>0){goTo(si-1);ui();}}
+addEventListener('wheel',e=>{if(!started||Math.abs(e.deltaY)<8)return;e.preventDefault();stepBy(Math.sign(e.deltaY));},{passive:false});
+let sw=null;
+renderer.domElement.addEventListener('pointerdown',e=>{const S=STEPS[si];sw={x:e.clientX,y:e.clientY,skip:!!(S.touch&&!touched)};});
+addEventListener('pointerup',e=>{if(!sw)return;const dy=sw.y-e.clientY,dx=sw.x-e.clientX,skip=sw.skip;sw=null;if(skip||Math.abs(dy)<60||Math.abs(dy)<Math.abs(dx))return;stepBy(dy>0?1:-1);});
+pips.addEventListener('click',e=>{const i=[...pips.children].indexOf(e.target);if(i<0||!started)return;initAudio();goTo(i);ui();});
 $('enter').onclick=()=>{initAudio();setAmb(.25);started=true;$('intro').classList.add('gone');$('ui').classList.add('on');$('logoTop').classList.add('on');ui();};
 
 /* ---------- loop ---------- */
