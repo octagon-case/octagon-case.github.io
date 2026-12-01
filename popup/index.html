@@ -666,7 +666,7 @@ const setAmb=v=>{if(ac&&amb&&!SIMS.on)amb.gain.setTargetAtTime(v,ac.currentTime,
    THE WALKTHROUGH — each Next is one moment
    ================================================================ */
 const LAYER_NAMES=['Sapphire crystal','Hexagonal screws','The octagon','The display','Touch layer','Apple silicon','Battery','The case','The crown','The bracelet','The sensors','The caseback'];
-const HEADS={};LAYER_NAMES.forEach((n,i)=>HEADS[5+i]=n);const HB=17,MINE_STEP=-1;
+const HEADS={};LAYER_NAMES.forEach((n,i)=>HEADS[5+i]=n);const HB=-1,MINE_STEP=-1;
 const OWN=6;  /* our guest stands on the 6 o'clock tick */
 const tickFlash=new Array(13).fill(0);let touched=false;
 const St={dragL:-1,dragP:0,holdP:0,sparkK:1,sparkP:0,txtW:'',txtWA:0,dark:0,txtA:0,logoA:0,room:.18,wall:0,ceil:0,floor:0,base:0,column:0,riseY:-.6,revealY:-1,op:0,pulse:0,invite:0,dissolve:0,burst:0,ring:-1,fade:0};
@@ -713,14 +713,6 @@ const STEPS=[
    poseT=LAYER_POSE(k);yawAmp=.08;St.txtW=HEADS[si]||'';St.txtWA=ease((t-.65)/.4);
    layers.forEach((L,i)=>{L.lifted=(i<k-1||(i===k-1&&t>=.55))&&(L.e!==L.a||L.ax);});
    at(.02,'tf',()=>{tickFlash[k]=1;thump(0,.35);});at(.55,'c',()=>chime(k-1,k>8));}})),
- {dur:5.6,
-   idle(){camS.posT.set(0,EYE,R_TICK);camS.lookT.set(0,1.52,0);camS.k=1.2;poseT={tilt:-.16,spin:0,c:0};yawAmp=.2;layers.forEach(L=>L.lifted=false);St.txtW='Press and hold';St.txtWA=1;St.pulse=.35*St.holdP*(.5+.5*Math.sin(wt*7.5));},
-   run(t,at){camS.posT.set(0,EYE,R_TICK);camS.lookT.set(0,1.52,0);camS.k=1.2;
-   for(let h=1;h<=12;h++){lit[h]=1;at(.05+h*.05,'hb'+h,()=>{tickFlash[h]=1;});}
-   poseT={tilt:-.16,spin:0,c:0};yawAmp=.2;layers.forEach(L=>L.lifted=false);St.txtW=t<1.2?'':'Twelve heartbeats. One watch.';St.txtWA=ease((t-1.2)/.6);at(.05,'d',()=>chime(0,true));
-   let pulse=0;const bt=t-2.2;if(bt>=0){const b=Math.floor(bt),p=bt-b;if(b<3){const env=x=>x<0?0:Math.exp(-x*9);pulse=env(p)+.6*env(p-.2);}
-     for(let b2=0;b2<3;b2++)at(2.2+b2,'b'+b2,()=>{thump(0,.9);thump(.2,.55);try{navigator.vibrate&&navigator.vibrate([35,160,25]);}catch(e){}});}
-   St.pulse=pulse;if(pulse>.5)for(let h=1;h<=12;h++)tickFlash[h]=Math.max(tickFlash[h],pulse*.45);}},
  {dur:8,run(t,at){camS.posT.set(0,EYE,R_TICK);camS.k=.9;camS.lookT.set(0,lerp(1.55,3.1,ease((t-1)/4)),0);
    St.txtW='';St.pulse=0;St.dissolve=ease((t-.5)/2.8);St.revealY=lerp(3.4,0,ease((t-.6)/2.8));St.burst=t<.5?0:t<4.5?1:1-ease((t-4.5)/2.5);St.column=lerp(.06,0,ease((t-.5)/2));
    St.base=lerp(1,.25,ease((t-3)/3));St.ring=t>.6?(t-.6)*2.6:-1;
