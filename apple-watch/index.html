@@ -231,7 +231,7 @@ footer a{color:#d2d2d7}
 
 <div class="lnav"><div class="wrap">
   <div class="t">AP × Apple Watch</div>
-  <nav><a class="cur" href="#top">Overview</a><a href="#layers">Inside</a><a class="pill" href="#book" data-book>Book</a></nav>
+  <nav><a class="cur" href="#top">Overview</a><a href="#layers">Inside</a><a href="#room">Octagon Room</a><a class="pill" href="#book" data-book>Book</a></nav>
 </div></div>
 
 <main id="top">
@@ -772,8 +772,8 @@ window.__ready=true;
   mark();}
 
 /* local nav: mark the section in view */
-{const links=[...document.querySelectorAll('.lnav nav a:not(.pill)')];const map={top:links[0],layers:links[1]};
-  addEventListener('scroll',()=>{const y=scrollY+innerHeight*.4;let k='top';if($('layers').offsetTop<y)k='layers';links.forEach(l=>l.classList.toggle('cur',l===map[k]));},{passive:true});}
+{const links=[...document.querySelectorAll('.lnav nav a:not(.pill)')];const map={top:links[0],layers:links[1],room:links[2]};
+  addEventListener('scroll',()=>{const y=scrollY+innerHeight*.4;let k='top';if($('layers').offsetTop<y)k='layers';if($('room').offsetTop<y&&$('appointment').offsetTop>y)k='room';links.forEach(l=>l.classList.toggle('cur',l===map[k]));},{passive:true});}
 </script>
 <style>
 .bk{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .35s}
@@ -824,7 +824,6 @@ window.__ready=true;
     <button class="x" type="button" data-close aria-label="Close">×</button>
     <form id="bkF" novalidate>
       <div class="ey"><img id="bkLogo" alt="">Watch</div>
-      <div class="seg" role="tablist"><button type="button" class="sel" data-m="watch" role="tab">The watch</button><button type="button" data-m="popup" role="tab">The Octagon Room</button></div>
       <div data-mode="watch">
         <h3 id="bkT">Book an appointment.</h3>
         <p class="lead2">Meet the watch in person, with an Audemars Piguet advisor.</p>
@@ -864,7 +863,7 @@ window.__ready=true;
     document.querySelectorAll('#bk .seg button').forEach(function(b){b.classList.toggle('sel',b.dataset.m===m);b.setAttribute('aria-selected',b.dataset.m===m);});
     document.getElementById('bkGo').textContent=m==='popup'?'Reserve my visit':'Request appointment';
     document.getElementById('bkDL').textContent=m==='popup'?'Date':'Preferred date';
-    if(m==='watch'){d.min=tmr;d.removeAttribute('max');if(d.value&&d.value<tmr)d.value='';}else syncPopup();
+    if(m==='watch'){d.min=tmr;d.removeAttribute('max');d.value='';}else syncPopup();
     document.getElementById('bkErr').textContent='';}
   function open(e,m){if(e)e.preventDefault();var lg=document.getElementById('lgNav');if(lg&&lg.src)document.getElementById('bkLogo').src=lg.src;last=document.activeElement;bk.classList.remove('done');setMode(m||'watch');bk.classList.add('on');document.documentElement.style.overflow='hidden';setTimeout(function(){document.getElementById('bkN').focus();},350);}
   function close(){bk.classList.remove('on');document.documentElement.style.overflow='';if(last&&last.focus)last.focus();}
