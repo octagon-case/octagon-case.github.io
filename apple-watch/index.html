@@ -180,6 +180,18 @@ section{position:relative}
 .spec .k{font-size:14px;color:var(--mute);margin-bottom:6px}
 .spec .v{font-size:19px;line-height:1.38}
 
+.room{padding-top:40px}
+.rcard{border-radius:28px;padding:72px 64px 64px;background:radial-gradient(ellipse 70% 90% at 85% 0%,#1f5a55 0%,#123b38 38%,#0a1f1e 75%,#071514 100%);border:1px solid rgba(111,181,171,.25);position:relative;overflow:hidden}
+.rcard::after{content:"";position:absolute;right:-120px;top:-120px;width:520px;height:520px;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);border:1px solid rgba(255,255,255,.08);background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,0));pointer-events:none}
+.rcard .lead{margin-top:20px;color:#c7d6d3}
+.rcities{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:48px 0 44px;border-top:1px solid rgba(255,255,255,.14)}
+.rcities div{padding-top:22px}
+.rcities .m{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--apl);margin-bottom:8px}
+.rcities b{display:block;font-size:28px;font-weight:500;letter-spacing:-.01em}
+.rcities small{display:block;font-size:15px;color:#a9bcb8;margin-top:4px}
+.ract{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.ract .pill{background:#f5f5f7;color:#000}.ract .pill:hover{background:#fff}
+@media (max-width:734px){.rcard{padding:48px 26px 40px}.rcities{grid-template-columns:1fr;gap:0}.rcities div{padding:18px 0;border-bottom:1px solid rgba(255,255,255,.1)}}
 .cta{padding:150px 0 130px;text-align:center;background:radial-gradient(ellipse 50% 70% at 50% 100%,#0f2725 0%,#000 70%)}
 .cta .h2{font-size:clamp(44px,6vw,80px)}
 .cta .lead{margin:22px auto 40px}
@@ -298,6 +310,22 @@ footer a{color:#d2d2d7}
   </div>
 </section>
 
+
+<section class="sec room" id="room">
+  <div class="wrap">
+    <div class="rcard rv">
+      <p class="kicker">After the launch</p>
+      <h2 class="h2">The Octagon Room. <em>Step inside.</em></h2>
+      <p class="lead">A steel octagon that travels to three American cities. Walk in, and the watch opens up around you, layer by layer. Entry is free, and nothing is for sale.</p>
+      <div class="rcities">
+        <div><span class="m">December 2027</span><b>Miami Beach</b><small>Collins Park · Art Basel week</small></div>
+        <div><span class="m">February 2028</span><b>Beverly Hills</b><small>Beverly Gardens Park · Awards season</small></div>
+        <div><span class="m">April 2028</span><b>Atlanta</b><small>Piedmont Park · The Meadow</small></div>
+      </div>
+      <div class="ract"><a class="pill lg" href="#visit" data-book="popup">Reserve a visit</a><a class="lnk" href="../popup/">Walk through it</a></div>
+    </div>
+  </div>
+</section>
 
 <section class="sec ways" id="appointment">
   <div class="wrap">
@@ -782,52 +810,88 @@ window.__ready=true;
 .bk .ok .sum span{color:var(--mute)}
 @media (max-width:734px){.bk{align-items:flex-end;padding:0}.bk .sh{border-radius:24px 24px 0 0;padding:40px 22px 28px;max-height:92vh}.bk .row2{grid-template-columns:1fr}}
 </style>
-<div class="bk" id="bk" role="dialog" aria-modal="true" aria-labelledby="bkT">
+<style>
+.bk .seg{display:flex;background:#1d1d1f;border:1px solid #424245;border-radius:999px;padding:3px;margin:0 0 24px}
+.bk .seg button{flex:1;font:inherit;font-size:14px;font-weight:400;color:#a1a1a6;background:transparent;border:0;border-radius:999px;padding:9px 10px;transition:background .25s,color .25s}
+.bk .seg button.sel{background:#f5f5f7;color:#000}
+.bk [data-mode]{display:none}
+.bk.m-watch [data-mode="watch"],.bk.m-popup [data-mode="popup"]{display:block}
+.bk .chips.t button{min-width:64px}
+.bk .free{display:inline-block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--apl);border:1px solid rgba(111,181,171,.5);border-radius:999px;padding:4px 10px;margin-bottom:14px}
+</style>
+<div class="bk m-watch" id="bk" role="dialog" aria-modal="true" aria-labelledby="bkT">
   <div class="sh">
     <button class="x" type="button" data-close aria-label="Close">×</button>
     <form id="bkF" novalidate>
       <div class="ey"><img id="bkLogo" alt="">Watch</div>
-      <h3 id="bkT">Book an appointment.</h3>
-      <p class="lead2">Meet the watch in person, with an Audemars Piguet advisor.</p>
+      <div class="seg" role="tablist"><button type="button" class="sel" data-m="watch" role="tab">The watch</button><button type="button" data-m="popup" role="tab">The Octagon Room</button></div>
+      <div data-mode="watch">
+        <h3 id="bkT">Book an appointment.</h3>
+        <p class="lead2">Meet the watch in person, with an Audemars Piguet advisor.</p>
+      </div>
+      <div data-mode="popup">
+        <span class="free">Free · Nothing for sale</span>
+        <h3>Visit The Octagon Room.</h3>
+        <p class="lead2">A walk in experience in three American cities. Reserve your time to step inside.</p>
+      </div>
       <div class="f"><label for="bkN">Full name</label><input id="bkN" autocomplete="name" required></div>
       <div class="f"><label for="bkE">Email</label><input id="bkE" type="email" autocomplete="email" required></div>
-      <div class="f"><label for="bkC">AP House or boutique</label><select id="bkC"><optgroup label="AP Houses"><option data-a="52 Gansevoort Street, New York, NY 10014">AP House New York</option><option data-a="8560 Sunset Boulevard, Los Angeles, CA 90069">AP House Los Angeles</option><option data-a="1759 Purdy Avenue, Suite 501, Miami Beach, FL 33139">AP House Miami</option><option data-a="3009 Peachtree Road, Atlanta, GA 30305">AP House Atlanta</option></optgroup><optgroup label="Boutiques"><option data-a="535 E Hyman Avenue, Unit 106, Aspen, CO 81611">Audemars Piguet Aspen</option><option data-a="9700 Collins Avenue, Suite 159, Bal Harbour, FL 33154">Audemars Piguet Bal Harbour</option><option data-a="254 North Rodeo Drive, Beverly Hills, CA 90210">Audemars Piguet Beverly Hills</option><option data-a="296 Boylston Street, Boston, MA 02116">Audemars Piguet Boston</option><option data-a="53 Highland Park Village, Dallas, TX 75205">Audemars Piguet Dallas</option><option data-a="3720 Las Vegas Boulevard, Suite 105, Las Vegas, NV 89158">Audemars Piguet Las Vegas</option><option data-a="3333 Bristol Street, Costa Mesa, CA 92626">Audemars Piguet South Coast Plaza</option></optgroup><optgroup label="Showroom"><option data-a="New York, NY 10022 · by appointment only">Audemars Piguet Showroom New York</option></optgroup></select><div class="addr" id="bkA">52 Gansevoort Street, New York, NY 10014</div></div>
-      <div class="f"><label for="bkD">Preferred date</label><input id="bkD" type="date" required></div>
-      <div class="f"><label>Time of day</label><div class="chips" id="bkTm"><button type="button" class="sel">Morning</button><button type="button">Afternoon</button><button type="button">Evening</button></div></div>
-      <button class="go" type="submit">Request appointment</button>
+      <div class="f" data-mode="watch"><label for="bkC">AP House or boutique</label><select id="bkC"><optgroup label="AP Houses"><option data-a="52 Gansevoort Street, New York, NY 10014">AP House New York</option><option data-a="8560 Sunset Boulevard, Los Angeles, CA 90069">AP House Los Angeles</option><option data-a="1759 Purdy Avenue, Suite 501, Miami Beach, FL 33139">AP House Miami</option><option data-a="3009 Peachtree Road, Atlanta, GA 30305">AP House Atlanta</option></optgroup><optgroup label="Boutiques"><option data-a="535 E Hyman Avenue, Unit 106, Aspen, CO 81611">Audemars Piguet Aspen</option><option data-a="9700 Collins Avenue, Suite 159, Bal Harbour, FL 33154">Audemars Piguet Bal Harbour</option><option data-a="254 North Rodeo Drive, Beverly Hills, CA 90210">Audemars Piguet Beverly Hills</option><option data-a="296 Boylston Street, Boston, MA 02116">Audemars Piguet Boston</option><option data-a="53 Highland Park Village, Dallas, TX 75205">Audemars Piguet Dallas</option><option data-a="3720 Las Vegas Boulevard, Suite 105, Las Vegas, NV 89158">Audemars Piguet Las Vegas</option><option data-a="3333 Bristol Street, Costa Mesa, CA 92626">Audemars Piguet South Coast Plaza</option></optgroup><optgroup label="Showroom"><option data-a="New York, NY 10022 · by appointment only">Audemars Piguet Showroom New York</option></optgroup></select><div class="addr" id="bkA">52 Gansevoort Street, New York, NY 10014</div></div>
+      <div class="f" data-mode="popup"><label for="bkP">City</label><select id="bkP"><option data-a="Collins Park, Collins Avenue at 21st Street, Miami Beach, FL" data-min="2027-12-01" data-max="2027-12-31" data-w="December 2027 · Art Basel Miami Beach week">Miami Beach · Collins Park</option><option data-a="Beverly Gardens Park, North Cañon Drive at Santa Monica Boulevard, Beverly Hills, CA" data-min="2028-02-01" data-max="2028-02-29" data-w="February 2028 · Awards season">Beverly Hills · Beverly Gardens Park</option><option data-a="The Meadow, Piedmont Park, Atlanta, GA" data-min="2028-04-01" data-max="2028-04-30" data-w="April 2028">Atlanta · Piedmont Park</option></select><div class="addr" id="bkPA"></div></div>
+      <div class="f"><label for="bkD" id="bkDL">Preferred date</label><input id="bkD" type="date" required></div>
+      <div class="f" data-mode="watch"><label>Time of day</label><div class="chips" id="bkTm"><button type="button" class="sel">Morning</button><button type="button">Afternoon</button><button type="button">Evening</button></div></div>
+      <div class="f" data-mode="popup"><label>Time</label><div class="chips t" id="bkSl"><button type="button">10:00</button><button type="button" class="sel">12:00</button><button type="button">14:00</button><button type="button">16:00</button><button type="button">18:00</button><button type="button">20:00</button></div></div>
+      <div class="f" data-mode="popup"><label>Guests</label><div class="chips t" id="bkG"><button type="button" class="sel">1</button><button type="button">2</button><button type="button">3</button><button type="button">4</button></div></div>
+      <button class="go" type="submit" id="bkGo">Request appointment</button>
       <div class="err" id="bkErr" aria-live="polite"></div>
       <p class="note">A student concept. Nothing you enter leaves this page.</p>
     </form>
     <div class="ok" aria-live="polite">
       <div class="tick">✓</div>
       <h3>Thank you, <em id="bkName"></em></h3>
-      <p>Your request is in. An Audemars Piguet advisor will be in touch to confirm your appointment.</p>
+      <p id="bkMsg">Your request is in. An Audemars Piguet advisor will be in touch to confirm your appointment.</p>
       <div class="sum" id="bkSum"></div>
     </div>
   </div>
 </div>
 <script>
 (function(){
-  var bk=document.getElementById('bk'),f=document.getElementById('bkF'),d=document.getElementById('bkD'),last=null;
-  var t=new Date();t.setDate(t.getDate()+1);d.min=t.toISOString().slice(0,10);
-  function open(e){if(e)e.preventDefault();var lg=document.getElementById('lgNav');if(lg&&lg.src)document.getElementById('bkLogo').src=lg.src;last=document.activeElement;bk.classList.remove('done');document.getElementById('bkErr').textContent='';bk.classList.add('on');document.documentElement.style.overflow='hidden';setTimeout(function(){document.getElementById('bkN').focus();},350);}
+  var bk=document.getElementById('bk'),f=document.getElementById('bkF'),d=document.getElementById('bkD'),last=null,mode='watch';
+  var t=new Date();t.setDate(t.getDate()+1);var tmr=t.toISOString().slice(0,10);
+  var ps=document.getElementById('bkP'),cs=document.getElementById('bkC');
+  function syncPopup(){var o=ps.options[ps.selectedIndex];document.getElementById('bkPA').textContent=o.dataset.w+' · '+o.dataset.a;if(mode==='popup'){d.min=o.dataset.min;d.max=o.dataset.max;if(!d.value||d.value<d.min||d.value>d.max)d.value=o.dataset.min;}}
+  function setMode(m){mode=m;bk.classList.toggle('m-watch',m==='watch');bk.classList.toggle('m-popup',m==='popup');
+    document.querySelectorAll('#bk .seg button').forEach(function(b){b.classList.toggle('sel',b.dataset.m===m);b.setAttribute('aria-selected',b.dataset.m===m);});
+    document.getElementById('bkGo').textContent=m==='popup'?'Reserve my visit':'Request appointment';
+    document.getElementById('bkDL').textContent=m==='popup'?'Date':'Preferred date';
+    if(m==='watch'){d.min=tmr;d.removeAttribute('max');if(d.value&&d.value<tmr)d.value='';}else syncPopup();
+    document.getElementById('bkErr').textContent='';}
+  function open(e,m){if(e)e.preventDefault();var lg=document.getElementById('lgNav');if(lg&&lg.src)document.getElementById('bkLogo').src=lg.src;last=document.activeElement;bk.classList.remove('done');setMode(m||'watch');bk.classList.add('on');document.documentElement.style.overflow='hidden';setTimeout(function(){document.getElementById('bkN').focus();},350);}
   function close(){bk.classList.remove('on');document.documentElement.style.overflow='';if(last&&last.focus)last.focus();}
-  var cs=document.getElementById('bkC');cs.addEventListener('change',function(){document.getElementById('bkA').textContent=cs.options[cs.selectedIndex].dataset.a;});
-  document.querySelectorAll('[data-book]').forEach(function(a){a.addEventListener('click',open);});
+  cs.addEventListener('change',function(){document.getElementById('bkA').textContent=cs.options[cs.selectedIndex].dataset.a;});
+  ps.addEventListener('change',syncPopup);
+  document.querySelectorAll('#bk .seg button').forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.m);});});
+  document.querySelectorAll('[data-book]').forEach(function(a){a.addEventListener('click',function(e){open(e,a.getAttribute('data-book')==='popup'?'popup':'watch');});});
   bk.addEventListener('click',function(e){if(e.target===bk||e.target.closest('[data-close]'))close();});
   addEventListener('keydown',function(e){if(e.key==='Escape'&&bk.classList.contains('on'))close();});
-  var tm='Morning';document.querySelectorAll('#bkTm button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('#bkTm button').forEach(function(k){k.classList.toggle('sel',k===b);});tm=b.textContent;});});
+  function chips(id){var v=document.querySelector('#'+id+' .sel').textContent;document.querySelectorAll('#'+id+' button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('#'+id+' button').forEach(function(k){k.classList.toggle('sel',k===b);});v=b.textContent;});});return function(){return v;};}
+  var tm=chips('bkTm'),sl=chips('bkSl'),gs=chips('bkG');
   f.addEventListener('submit',function(e){e.preventDefault();
     var n=document.getElementById('bkN').value.trim(),em=document.getElementById('bkE').value.trim(),err=document.getElementById('bkErr');
     if(!n){err.textContent='Please enter your name.';return;}
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){err.textContent='Please enter a valid email.';return;}
     if(!d.value){err.textContent='Please choose a date.';return;}
-    var dt=new Date(d.value+'T12:00');
+    if(d.min&&d.value<d.min||d.max&&d.value>d.max){err.textContent='Please choose a date while it is open.';return;}
+    var dt=new Date(d.value+'T12:00'),ds=dt.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
     document.getElementById('bkName').textContent=n.split(' ')[0]+'.';
-    var sel=document.getElementById('bkC'),op=sel.options[sel.selectedIndex];var rows=[['Where','<span style="display:block">'+sel.value+'<br><small style="color:#86868b">'+op.dataset.a+'</small></span>'],['Date',dt.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})],['Time',tm]];
+    var place=function(sel){var op=sel.options[sel.selectedIndex];return '<span style="display:block">'+sel.value+'<br><small style="color:#86868b">'+op.dataset.a+'</small></span>';};
+    var rows;
+    if(mode==='popup'){rows=[['Where',place(ps)],['Date',ds],['Time',sl()],['Guests',gs()]];document.getElementById('bkMsg').textContent='Your visit is reserved. We will email your entry pass before the day. Entry is free.';}
+    else{rows=[['Where',place(cs)],['Date',ds],['Time',tm()]];document.getElementById('bkMsg').textContent='Your request is in. An Audemars Piguet advisor will be in touch to confirm your appointment.';}
     document.getElementById('bkSum').innerHTML=rows.map(function(r){return '<div><span>'+r[0]+'</span>'+r[1]+'</div>';}).join('');
     bk.classList.add('done');});
-  if(location.hash==='#book')open();
+  if(location.hash==='#book')open();if(location.hash==='#visit')open(null,'popup');
+  syncPopup();
 })();
 </script>
 </body>
