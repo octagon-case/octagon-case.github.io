@@ -213,7 +213,7 @@ footer a{color:#d2d2d7}
 
 <div class="lnav"><div class="wrap">
   <div class="t">AP × Apple Watch</div>
-  <nav><a class="cur" href="#top">Overview</a><a href="#layers">Inside</a><a href="#specs">Tech Specs</a><a class="pill" href="#appointment">Book</a></nav>
+  <nav><a class="cur" href="#top">Overview</a><a href="#layers">Inside</a><a href="#specs">Tech Specs</a><a class="pill" href="#book" data-book>Book</a></nav>
 </div></div>
 
 <main id="top">
@@ -224,7 +224,7 @@ footer a{color:#d2d2d7}
     <div class="beat b2" data-from=".2" data-to=".55"><div class="eyebrow"><img id="lgHero" alt="">Watch</div><h1>The octagon,<br><em>awake.</em></h1><p class="sub">Royal Oak heritage. Apple intelligence. One watch.</p></div>
     <div class="beat b3" data-from=".66" data-to="1.01"><h2>Turn it over.<br><em>Your heart, read in light.</em></h2><p class="sub">Optical sensors under a sapphire dome, signed AP × Apple.</p></div>
     <div class="scrollcue" id="cue">Scroll</div>
-    <div class="buybar"><div class="wrap"><span>30 pieces at launch<small>By appointment only, at Audemars Piguet</small></span><a class="pill" href="#appointment">Book an appointment</a></div></div>
+    <div class="buybar"><div class="wrap"><span>By appointment only<small>at Audemars Piguet</small></span><a class="pill" href="#book" data-book>Book an appointment</a></div></div>
   </div>
 </section>
 
@@ -326,7 +326,7 @@ footer a{color:#d2d2d7}
   <div class="wrap">
     <h2 class="h2 rv">Thirty pieces. <em>Thirty names.</em></h2>
     <p class="lead rv">Audemars Piguet × Apple Watch is offered by appointment only, at Audemars Piguet.</p>
-    <a class="pill lg rv" href="mailto:?subject=Audemars%20Piguet%20%C3%97%20Apple%20Watch%20appointment">Book an appointment</a>
+    <a class="pill lg rv" href="#book" data-book>Book an appointment</a>
   </div>
 </section>
 </main>
@@ -757,6 +757,88 @@ window.__ready=true;
 /* local nav: mark the section in view */
 {const links=[...document.querySelectorAll('.lnav nav a:not(.pill)')];const map={top:links[0],layers:links[1],specs:links[2]};
   addEventListener('scroll',()=>{const y=scrollY+innerHeight*.4;let k='top';if($('specs').offsetTop<y)k='specs';else if($('layers').offsetTop<y)k='layers';links.forEach(l=>l.classList.toggle('cur',l===map[k]));},{passive:true});}
+</script>
+<style>
+.bk{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;pointer-events:none;transition:opacity .35s}
+.bk.on{opacity:1;pointer-events:auto}
+.bk .sh{position:relative;width:min(560px,100%);max-height:calc(100vh - 40px);overflow:auto;background:#161617;border-radius:28px;padding:48px 44px 36px;transform:translateY(24px) scale(.98);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.bk.on .sh{transform:none}
+.bk .x{position:absolute;right:18px;top:18px;width:36px;height:36px;border-radius:99px;border:0;background:#333336;color:#f5f5f7;font-size:20px;line-height:1;display:grid;place-items:center}
+.bk .ey{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);margin-bottom:10px}
+.bk .ey img{height:14px;width:auto}
+.bk h3{font-size:34px;font-weight:500;line-height:1.08;letter-spacing:-.01em}
+.bk .lead2{color:var(--soft);font-size:17px;margin:10px 0 28px}
+.bk label{display:block;font-size:12px;color:var(--mute);margin:0 0 6px 4px;letter-spacing:.02em}
+.bk .f{margin-bottom:16px}
+.bk .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bk input,.bk select{width:100%;font:inherit;font-size:17px;font-weight:300;color:#f5f5f7;background:#1d1d1f;border:1px solid #424245;border-radius:12px;padding:14px 16px;outline:none;-webkit-appearance:none;appearance:none;color-scheme:dark}
+.bk input:focus,.bk select:focus{border-color:var(--apl);box-shadow:0 0 0 3px rgba(111,181,171,.25)}
+.bk select{background-image:linear-gradient(45deg,transparent 50%,#86868b 50%),linear-gradient(135deg,#86868b 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+.bk .chips{display:flex;gap:8px;flex-wrap:wrap}
+.bk .chips button{font:inherit;font-size:15px;color:#f5f5f7;background:#1d1d1f;border:1px solid #424245;border-radius:999px;padding:10px 16px}
+.bk .chips button.sel{border-color:#f5f5f7;background:#2a2a2d}
+.bk .go{width:100%;margin-top:12px;border:0;border-radius:12px;background:var(--ap);color:#fff;font:inherit;font-size:17px;font-weight:400;padding:16px}
+.bk .go:hover{background:#246868}
+.bk .err{color:#ff8a80;font-size:14px;min-height:20px;margin-top:8px}
+.bk .note{color:#6e6e73;font-size:12px;margin-top:14px;text-align:center}
+.bk .ok{display:none;text-align:center;padding:20px 0 6px}
+.bk.done .ok{display:block}.bk.done form{display:none}
+.bk .ok .tick{width:64px;height:64px;margin:0 auto 22px;border-radius:99px;border:1.5px solid var(--apl);display:grid;place-items:center;color:var(--apl);font-size:28px}
+.bk .ok h3 em{display:block}
+.bk .ok p{color:var(--soft);font-size:17px;margin:14px auto 0;max-width:400px}
+.bk .ok .sum{margin:26px auto 0;max-width:380px;text-align:left;border-top:1px solid #333336}
+.bk .ok .sum div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #333336;font-size:15px}
+.bk .ok .sum span{color:var(--mute)}
+@media (max-width:734px){.bk{align-items:flex-end;padding:0}.bk .sh{border-radius:24px 24px 0 0;padding:40px 22px 28px;max-height:92vh}.bk .row2{grid-template-columns:1fr}}
+</style>
+<div class="bk" id="bk" role="dialog" aria-modal="true" aria-labelledby="bkT">
+  <div class="sh">
+    <button class="x" type="button" data-close aria-label="Close">×</button>
+    <form id="bkF" novalidate>
+      <div class="ey"><img id="bkLogo" alt="">Watch</div>
+      <h3 id="bkT">Book an appointment.</h3>
+      <p class="lead2">Meet the watch in person, with an Audemars Piguet advisor.</p>
+      <div class="f"><label for="bkN">Full name</label><input id="bkN" autocomplete="name" required></div>
+      <div class="f"><label for="bkE">Email</label><input id="bkE" type="email" autocomplete="email" required></div>
+      <div class="row2">
+        <div class="f"><label for="bkC">Where</label><select id="bkC"><option>AP House New York</option><option>Miami</option><option>Beverly Hills</option><option>Atlanta</option><option>Another city</option></select></div>
+        <div class="f"><label for="bkD">Preferred date</label><input id="bkD" type="date" required></div>
+      </div>
+      <div class="f"><label>Time of day</label><div class="chips" id="bkTm"><button type="button" class="sel">Morning</button><button type="button">Afternoon</button><button type="button">Evening</button></div></div>
+      <button class="go" type="submit">Request appointment</button>
+      <div class="err" id="bkErr" aria-live="polite"></div>
+      <p class="note">A student concept. Nothing you enter leaves this page.</p>
+    </form>
+    <div class="ok" aria-live="polite">
+      <div class="tick">✓</div>
+      <h3>Thank you, <em id="bkName"></em></h3>
+      <p>Your request is in. An Audemars Piguet advisor will be in touch to confirm your appointment.</p>
+      <div class="sum" id="bkSum"></div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var bk=document.getElementById('bk'),f=document.getElementById('bkF'),d=document.getElementById('bkD'),last=null;
+  var t=new Date();t.setDate(t.getDate()+1);d.min=t.toISOString().slice(0,10);
+  function open(e){if(e)e.preventDefault();var lg=document.getElementById('lgNav');if(lg&&lg.src)document.getElementById('bkLogo').src=lg.src;last=document.activeElement;bk.classList.remove('done');document.getElementById('bkErr').textContent='';bk.classList.add('on');document.documentElement.style.overflow='hidden';setTimeout(function(){document.getElementById('bkN').focus();},350);}
+  function close(){bk.classList.remove('on');document.documentElement.style.overflow='';if(last&&last.focus)last.focus();}
+  document.querySelectorAll('[data-book]').forEach(function(a){a.addEventListener('click',open);});
+  bk.addEventListener('click',function(e){if(e.target===bk||e.target.closest('[data-close]'))close();});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&bk.classList.contains('on'))close();});
+  var tm='Morning';document.querySelectorAll('#bkTm button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('#bkTm button').forEach(function(k){k.classList.toggle('sel',k===b);});tm=b.textContent;});});
+  f.addEventListener('submit',function(e){e.preventDefault();
+    var n=document.getElementById('bkN').value.trim(),em=document.getElementById('bkE').value.trim(),err=document.getElementById('bkErr');
+    if(!n){err.textContent='Please enter your name.';return;}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){err.textContent='Please enter a valid email.';return;}
+    if(!d.value){err.textContent='Please choose a date.';return;}
+    var dt=new Date(d.value+'T12:00');
+    document.getElementById('bkName').textContent=n.split(' ')[0]+'.';
+    var rows=[['Where',document.getElementById('bkC').value],['Date',dt.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})],['Time',tm]];
+    document.getElementById('bkSum').innerHTML=rows.map(function(r){return '<div><span>'+r[0]+'</span>'+r[1]+'</div>';}).join('');
+    bk.classList.add('done');});
+  if(location.hash==='#book')open();
+})();
 </script>
 </body>
 </html>
