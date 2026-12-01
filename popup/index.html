@@ -690,7 +690,7 @@ const camS={pos:new V3(0,EYE,24),look:new V3(0,2.4,0),posT:new V3(0,EYE,24),look
 const OTHERS=[7,8,9,10,11,12,1,2,3,4,5];
 const LAYER_POSE=k=>k>=11?{tilt:-3.6,spin:-.5,c:-1.2}:k===9?{tilt:-1.1,spin:1.35,c:1.6}:k>=8?{tilt:-1.02,spin:1,c:2.1}:{tilt:-1.02,spin:.5,c:2.3};
 const STEPS=[
- {dur:0,run(t){camS.rail=false;camS.posT.set(0,EYE,24);camS.lookT.set(0,2.3,0);Object.assign(St,{txtW:'',txtWA:0,room:.18,dark:0,txtA:0,logoA:0,wall:0,ceil:0,floor:0,base:0,column:0,op:0,dissolve:0,burst:0,ring:-1,pulse:0});}},
+ {dur:0,run(t){if(layers)layers.forEach(L=>{L.lifted=false;if(L.ax==='x')L.g.position.x=0;else L.g.position.z=L.a;});camS.rail=false;camS.posT.set(0,EYE,24);camS.lookT.set(0,2.3,0);Object.assign(St,{txtW:'',txtWA:0,room:.18,dark:0,txtA:0,logoA:0,wall:0,ceil:0,floor:0,base:0,column:0,op:0,dissolve:0,burst:0,ring:-1,pulse:0});}},
  {dur:10,run(t,at){camS.rail=true;
    const p=eio(t/10),z=lerp(24,R_TICK,p);
    const g=Math.sin(T*clamp((p-.56)/.24));
