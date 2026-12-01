@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Octagon Room</title>
 <style>
-@font-face{font-family:"OC Serif";src:url("https://cdn.jsdelivr.net/npm/@fontsource/tinos@5.3.0/files/tinos-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:"OC Serif";src:local("Times Now"),url("https://cdn.jsdelivr.net/npm/@fontsource/newsreader@5.2.10/files/newsreader-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:block}
 @font-face{font-family:"OC Sans";src:url("https://cdn.jsdelivr.net/npm/@fontsource/inter@5.3.0/files/inter-latin-300-normal.woff2") format("woff2");font-weight:300;font-display:block}
 @font-face{font-family:"OC Sans";src:url("https://cdn.jsdelivr.net/npm/@fontsource/inter@5.3.0/files/inter-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:block}
 :root{--ink:#e9ecf2;--gold:#d3d7dd;--line:rgba(214,218,224,.5)}
@@ -220,10 +220,10 @@ const AP_GREEN='#16a37f';
 const txtCan=document.createElement('canvas');txtCan.width=1160;txtCan.height=1000;const txtTex=new THREE.CanvasTexture(txtCan);txtTex.colorSpace=THREE.SRGBColorSpace;txtTex.anisotropy=8;
 let txtNow=null;
 function wallText(t){if(t===txtNow)return;txtNow=t;const x=txtCan.getContext('2d');x.clearRect(0,0,1160,1000);x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';
-  const F='"Times New Roman","OC Serif",Tinos,serif';
+  const F='"OC Sans","Helvetica Neue",Arial,sans-serif';try{x.letterSpacing='0.14em';}catch(e){}
   t=(t||'').toUpperCase();
-  if(/^[0-9]$/.test(t)){x.font='400 520px '+F;x.fillText(t,580,330);}
-  else if(t){const L=t.split('|');let fs=104;x.font='400 '+fs+'px '+F;const mw=Math.max(...L.map(l=>x.measureText(l).width));if(mw>1040){fs=Math.floor(fs*1040/mw);x.font='400 '+fs+'px '+F;}
+  if(/^[0-9]$/.test(t)){x.font='300 520px '+F;x.fillText(t,580,330);}
+  else if(t){const L=t.split('|');let fs=92;x.font='300 '+fs+'px '+F;const mw=Math.max(...L.map(l=>x.measureText(l).width));if(mw>1040){fs=Math.floor(fs*1040/mw);x.font='300 '+fs+'px '+F;}
     const cy=L.length>1?330:130;L.forEach((l,i)=>x.fillText(l,580,cy+(i-(L.length-1)/2)*fs*1.33));}
   txtTex.needsUpdate=true;}
 const screenU={uTime:{value:0},uPulse:{value:0},uInvite:{value:0},uRing:{value:-1},uDark:{value:0},uTxt:{value:txtTex},uTxtA:{value:0},uLogo:{value:null},uLogoA:{value:0},uLogoAsp:{value:.3},uG:{value:new THREE.Color(AP_GREEN)},uC1:{value:new THREE.Color('#021a16')},uC2:{value:new THREE.Color('#13705d')},uC3:{value:new THREE.Color('#7ff0d2')}};
@@ -260,7 +260,7 @@ float rsm(float a,float b,float x){return 1.-smoothstep(a,b,x);}void main(){
   if(uHasText>.5&&uInvite>0.){vec4 tx=texture2D(uText,vUv);col=mix(col,col*.35,uInvite*.7*smoothstep(.3,.6,vUv.y)*rsm(.62,.85,vUv.y));col+=vec3(1.,1.04,1.02)*tx.a*uInvite*1.25;}
   col+=uC3*lead*2.2;
   /* the black screens: countdown, the line, the logo */
-  if(m>.5&&uMode<.5&&uTxtA>0.){float band=smoothstep(.8,.84,vUv.y)*rsm(.92,.96,vUv.y);col=mix(col,col*.32,band*uTxtA);col+=vec3(1.,1.04,1.02)*1.15*texture2D(uTxt,vUv).a*uTxtA;}
+  if(m>.5&&uMode<.5&&uTxtA>0.){float band=smoothstep(.8,.84,vUv.y)*rsm(.92,.96,vUv.y);col+=vec3(1.,1.04,1.02)*1.15*texture2D(uTxt,vUv).a*uTxtA;}
   if(m<.5){vec3 k=vec3(.003,.006,.005);
     if(uMode<.5&&uTxtA>0.){k+=uG*1.35*texture2D(uTxt,vUv).a*uTxtA;}
     if(uMode>.5&&uLogoA>0.){vec2 lu=vec2(vW.x/4.2+.5,.5+vW.z/(4.2*uLogoAsp));if(lu.x>0.&&lu.x<1.&&lu.y>0.&&lu.y<1.)k+=uG*1.35*texture2D(uLogo,lu).a*uLogoA;}
