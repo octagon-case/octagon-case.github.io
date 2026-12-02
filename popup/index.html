@@ -708,9 +708,9 @@ const STEPS=[
    at(.1,'amb',()=>setAmb(.6));at(3.6,'door',()=>sweep(2.4,300,1400,.12));
    if(t>=9.4)lit[6]=Math.max(lit[6],ease((t-9.4)/.5));
    at(9.45,'own',()=>chime(0,true,.8));}},
- {dur:6.4,run(t,at){camS.rail=false;camS.posT.set(0,EYE,R_TICK);camS.k=1.6;
-   if(t<2.3)camS.lookT.set(0,.02,R_TICK-.55);else camS.lookT.set(0,1.45,0);
-   OTHERS.forEach((h,i)=>{const s=2.5+i*.3;lit[h]=Math.max(lit[h],ease((t-s)/.45));at(s,'t'+h,()=>chime(i%8,false,.45));});}},
+ {dur:4.2,run(t,at){camS.rail=false;camS.posT.set(0,EYE,R_TICK);camS.k=1.6;
+   camS.lookT.set(0,1.45,0);
+   OTHERS.forEach((h,i)=>{const s=.6+i*.28;lit[h]=Math.max(lit[h],ease((t-s)/.45));at(s,'t'+h,()=>chime(i%8,false,.45));});}},
  {dur:9.4,run(t,at){camS.posT.set(0,EYE,R_TICK);camS.k=1.2;
    if(t<6.9)camS.lookT.set(0,3.1,-7);else camS.lookT.set(0,5,-.9);
    St.dark=ease((t-.2)/1.4);St.wall=0;St.ceil=0;
@@ -727,12 +727,12 @@ const STEPS=[
    St.wall=ease((t-.1)/2.4);St.ceil=ease((t-.5)/2.2);St.logoA=1-ease((t-2.4)/.6);St.txtW='';St.ring=t>.1?(t-.1)*3.2:-1;
    at(.1,'sw',()=>sweep(2.6,200,3200,.14));at(.3,'amb',()=>setAmb(.9));
    at(.2,'r',()=>riser(4.2));}},
- ...[1,2,3,4,5,6,7,8,9,10,11,12].map(k=>({dur:3,
+ ...[1,2,3,4,5,6,7,8,9,10,11,12].map(k=>({dur:1.3,
    idle(){camS.posT.set(0,EYE-.03,R_TICK-.45);camS.lookT.set(0,1.52,0);camS.k=1.1;poseT=LAYER_POSE(k);yawAmp=.05;St.txtW='Pull your layer';St.txtWA=1;St.dragL=k-1;layers.forEach((L,i)=>{L.lifted=i<k-1&&(L.e!==L.a||L.ax);});},
    run(t,at){camS.posT.set(0,EYE-.03,R_TICK-.45);camS.k=k===OWN?1.6:1.1;
    camS.lookT.set(0,1.52,0);St.dragL=-1;
    lit[k]=1;St.sparkK=k;St.sparkP=clamp((t-.05)/.5);
-   poseT=LAYER_POSE(k);yawAmp=.08;St.txtW=HEADS[si]||'';St.txtWA=ease((t-.65)/.4);
+   poseT=LAYER_POSE(k);yawAmp=.08;St.txtW=HEADS[si]||'';St.txtWA=ease((t-.4)/.35);
    layers.forEach((L,i)=>{L.lifted=(i<k-1||(i===k-1&&t>=.55))&&(L.e!==L.a||L.ax);});
    at(.02,'tf',()=>{tickFlash[k]=1;thump(0,.35);});at(.55,'c',()=>chime(k-1,k>8));}})),
  {dur:8,run(t,at){camS.posT.set(0,EYE,R_TICK);camS.k=.9;camS.lookT.set(0,lerp(1.55,3.1,ease((t-1)/4)),0);
