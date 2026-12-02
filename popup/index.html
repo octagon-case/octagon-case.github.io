@@ -753,10 +753,10 @@ function world(dt){
   wt+=dt;screenU.uTime.value=wt;
   /* camera: a person, standing or walking, eyes at 1.66 m */
   if(!camS.rail){const k=1-Math.exp(-dt*camS.k);camS.pos.lerp(camS.posT,k);camS.look.lerp(camS.lookT,1-Math.exp(-dt*camS.k*1.3));}
-  const walk=camS.rail?clamp((camS.stride||0)/2):0,phase=camS.rail?camS.pos.z*T/.78:0;
-  const bob=walk*.028*Math.abs(Math.sin(phase)),sway=walk*.014*Math.sin(phase/2);
+  const walk=camS.rail?clamp((camS.stride||0)/2)*clamp((camS.pos.z-7.5)/4):0,phase=camS.rail?camS.pos.z*T/.78:0;
+  const bob=walk*.014*Math.abs(Math.sin(phase)),sway=walk*.006*Math.sin(phase/2);
   if(camS.rail&&walk>.1){const ph=Math.floor(phase/T);if(ph!==camS.lastPh){camS.lastPh=ph;step(walk);}}
-  const br=.005*Math.sin(wt*1.25),dx=.035*Math.sin(wt*.21)+.02*Math.sin(wt*.53),dy=.025*Math.sin(wt*.29);
+  const br=.003*Math.sin(wt*1.25),dx=.018*Math.sin(wt*.21)+.008*Math.sin(wt*.53),dy=.012*Math.sin(wt*.29);
   camera.position.set(camS.pos.x+sway,camS.pos.y+bob+br-walk*.012,camS.pos.z);
   camera.lookAt(camS.look.x+dx,camS.look.y+dy,camS.look.z);
   /* the room */
